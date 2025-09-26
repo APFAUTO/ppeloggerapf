@@ -1,0 +1,63 @@
+# Plan for PPE Tracking and Reporting Application
+
+This plan outlines the development of a Python-based web application to replace the current Excel-based PPE tracking system. The goal is to provide a robust, scalable, and user-friendly solution for data entry and granular reporting.
+
+## Phase 1: Data Migration and Backend Foundation
+
+1.  **Database Schema Design:**
+    *   Define the SQLite database structure. This will include tables for:
+        *   `employees` (id, name, department_id)
+        *   `departments` (id, name)
+        *   `ppe_items` (id, name, product_code)
+        *   `ppe_issuance_records` (id, employee_id, ppe_item_id, quantity, date_issued)
+
+2.  **Initial Data Migration:**
+    *   Create a Python script using the pandas library to read the `Copy of WEEKLY PPE AUGUST 2025.csv` file.
+    *   The script will clean the data, including handling the second row of metadata and separating employee information from PPE data.
+    *   Populate the SQLite database with the initial data from the CSV. This will be a one-time operation to seed the database.
+
+3.  **Backend API Scaffolding:**
+    *   Set up a lightweight Python web framework, such as FastAPI, to serve as the backend.
+    *   Establish the database connection and basic project structure.
+
+## Phase 2: Backend API Development (FastAPI)
+
+1.  **CRUD API for PPE Records:**
+    *   Develop API endpoints for Creating, Reading, Updating, and Deleting PPE issuance records. These endpoints will be used by the frontend for data entry.
+    *   `POST /api/issuances`: Create a new PPE issuance record.
+    *   `GET /api/issuances`: Retrieve issuance records with filtering options.
+
+2.  **Reporting API Endpoints:**
+    *   Create endpoints to deliver aggregated and specific data for frontend reports.
+    *   `GET /api/reports/by-department`: Returns total PPE usage, filterable by department and date range.
+    *   `GET /api/reports/by-employee/{employee_id}`: Returns a detailed PPE history for a single employee, filterable by date.
+    *   `GET /api/reports/by-ppe-item/{item_id}`: Returns usage data for a specific PPE item over time.
+    *   `GET /api/employees`: Returns a list of all employees.
+    *   `GET /api/departments`: Returns a list of all departments.
+    *   `GET /api/ppe-items`: Returns a list of all PPE items.
+
+## Phase 3: Frontend Development (HTML, CSS, Tailwind CSS)
+
+1.  **Project Setup:**
+    *   Structure the frontend with clean HTML files, a CSS stylesheet, and integrate the Tailwind CSS framework for modern styling.
+
+2.  **Data Entry Page:**
+    *   Create an intuitive web form for inputting weekly PPE data.
+    *   The form will feature dropdowns for selecting an employee and department, and number inputs for each PPE item.
+    *   This page will communicate with the `POST /api/issuances` backend endpoint.
+
+3.  **Reporting Dashboard:**
+    *   Design a dashboard page to visualize PPE data for safety meetings.
+    *   Use a JavaScript charting library (e.g., Chart.js) to create dynamic bar charts, line charts, and tables.
+    *   Implement interactive filters (department, date range, employee) that update the reports without needing to reload the page.
+    *   Provide a clear, compact view of departmental and individual usage statistics.
+
+## Phase 4: Finalization and Deployment
+
+1.  **Application Packaging:**
+    *   Ensure all components (backend, frontend, database) are organized and the application is runnable with a simple command.
+    *   Provide instructions on how to start and use the application.
+
+2.  **Testing and Refinement:**
+    *   Conduct testing to ensure data is being recorded and reported accurately.
+    *   Refine the UI/UX based on the goal of having an intuitive and compact workflow.

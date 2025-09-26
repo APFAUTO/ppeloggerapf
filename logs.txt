@@ -1,0 +1,21 @@
+Uncaught ReferenceError: renderEmployees is not defined
+    at HTMLDocument.<anonymous> ((index):590:13)
+/favicon.ico:1   Failed to load resource: the server responded with a status of 404 ()
+127.0.0.1:8000/api/departments:1   Failed to load resource: net::ERR_CONNECTION_REFUSED
+127.0.0.1:8000/api/employees:1   Failed to load resource: net::ERR_CONNECTION_REFUSED
+127.0.0.1:8000/api/ppe-items:1   Failed to load resource: net::ERR_CONNECTION_REFUSED
+127.0.0.1:8000/api/ppe-items:1   Failed to load resource: net::ERR_CONNECTION_REFUSED
+127.0.0.1:8000/api/ppe-items:1   Failed to load resource: net::ERR_CONNECTION_REFUSED
+(index):464  Error fetching PPE items: TypeError: Failed to fetch
+    at renderPpeItems ((index):447:17)
+    at HTMLDocument.<anonymous> ((index):589:13)
+(anonymous) @ (index):464
+(index):285   Uncaught (in promise) TypeError: Failed to fetch
+    at renderDepartmentsAdmin ((index):285:17)
+    at HTMLDocument.<anonymous> ((index):348:13)
+(index):351   Uncaught (in promise) TypeError: Failed to fetch
+    at HTMLDocument.<anonymous> ((index):351:13)
+(index):365   Uncaught (in promise) TypeError: Failed to fetch
+    at HTMLDocument.<anonymous> ((index):365:13)
+(index):381   Uncaught (in promise) TypeError: Failed to fetch
+    at HTMLDocument.<anonymous> ((index):381:13)
