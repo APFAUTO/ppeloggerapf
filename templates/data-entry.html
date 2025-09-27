@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/data-entry">Data Entry</a>
+    </nav>
+    <div class="container data-entry-container">
+        <h1>PPE Issuance</h1>
+        <form action="/add_issuance" method="post">
+            <div class="form-group">
+                <label for="department_search">Department:</label>
+                <input type="text" id="department_search" name="department_search" placeholder="Search for a department...">
+                <input type="hidden" id="department_id" name="department_id">
+                <div id="department_suggestions" class="suggestions-container"></div>
+            </div>
+            <div class="form-group">
+                <label for="employee_search">Employee:</label>
+                <input type="text" id="employee_search" name="employee_search" placeholder="Search for an employee..." disabled>
+                <input type="hidden" id="employee_id" name="employee">
+                <div id="employee_suggestions" class="suggestions-container"></div>
+            </div>
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" name="date" id="date" required>
+            </div>
+            <fieldset>
+                <legend>PPE Items</legend>
+                <div class="form-group">
+                    <input type="text" id="ppe_search" placeholder="Search for a PPE item...">
+                    <div id="ppe_suggestions"></div>
+                </div>
+                <div id="selected-ppe-items"></div>
+            </fieldset>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

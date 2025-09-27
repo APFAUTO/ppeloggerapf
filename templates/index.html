@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPE Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/data-entry">Data Entry</a>
+        <a href="/advanced-reporting">Advanced Reporting</a>
+    </nav>
+    <div class="container">
+        <div class="kpis">
+            <div class="kpi">
+                <div class="kpi-value" id="total-units">0</div>
+                <div class="kpi-label">Total Units Checked Out</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-value" id="employees-served">0</div>
+                <div class="kpi-label">Employees Served</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-value" id="departments-served">0</div>
+                <div class="kpi-label">Departments Served</div>
+            </div>
+        </div>
+        <div class="filters">
+            <div class="time-filters">
+                <button class="time-filter-btn" data-range="week">Week</button>
+                <button class="time-filter-btn" data-range="month">Month</button>
+                <button class="time-filter-btn" data-range="3month">3 Months</button>
+                <button class="time-filter-btn" data-range="6month">6 Months</button>
+                <button class="time-filter-btn" data-range="year">Year</button>
+                <button class="time-filter-btn" data-range="all">All Time</button>
+            </div>
+        </div>
+        <div class="charts">
+            <div class="main-chart">
+                <canvas id="mainChart"></canvas>
+            </div>
+            <div class="secondary-charts">
+                <div class="bar-chart">
+                    <canvas id="departmentBarChart"></canvas>
+                </div>
+                <div class="pie-chart">
+                    <canvas id="departmentPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="data-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>PPE Item</th>
+                        <th>Total Units</th>
+                    </tr>
+                </thead>
+                <tbody id="data-table-body">
+                    <!-- Data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

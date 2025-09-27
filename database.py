@@ -8,7 +8,7 @@ def create_connection():
     """
     conn = None
     try:
-        conn = sqlite3.connect("/workspaces/codespaces-jupyter/ppe_tracker/ppe_tracker.db")
+        conn = sqlite3.connect("C:\\Users\\wesle\\Documents\\ppelogger\\ppe_tracker.db")
         return conn
     except sqlite3.Error as e:
         print(e)
