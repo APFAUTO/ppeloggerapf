@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/data-entry">Data Entry</a>
+        <a href="/employee-report">Employee Report</a>
+        <a href="/management">Management</a>
+    </nav>
+    <div class="container">
+        <h1>Employee Report</h1>
+        <div class="report-options">
+                <label for="department_filter">Filter by Department:</label>
+                <select id="department_filter">
+                    <option value="">All Departments</option>
+                    {% for department in departments %}
+                        <option value="{{ department[0] }}">{{ department[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="employee_search">Search for Employee:</label>
+                <input type="text" id="employee_search" placeholder="Start typing to search...">
+                <div id="employee_suggestions" class="suggestions-container"></div>
+            </div>
+        </div>
+        <div id="report-results" class="report-results" style="display: none;">
+            <div id="employee-details" class="kpi"></div>
+            <div class="charts">
+                <div class="main-chart">
+                    <h3>Comparison with Average</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div class="data-table">
+                    <h3>Usage Log</h3>
+                    <table id="usageLogTable">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Date Issued</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Usage log will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='employee-report.js') }}"></script>
+</body>
+</html>

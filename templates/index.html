@@ -12,61 +12,70 @@
     <nav>
         <a href="/">Dashboard</a>
         <a href="/data-entry">Data Entry</a>
-        <a href="/advanced-reporting">Advanced Reporting</a>
+        <a href="/employee-report">Employee Report</a>
+        <a href="/management">Management</a>
     </nav>
     <div class="container">
-        <div class="kpis">
-            <div class="kpi">
-                <div class="kpi-value" id="total-units">0</div>
-                <div class="kpi-label">Total Units Checked Out</div>
-            </div>
-            <div class="kpi">
-                <div class="kpi-value" id="employees-served">0</div>
-                <div class="kpi-label">Employees Served</div>
-            </div>
-            <div class="kpi">
-                <div class="kpi-value" id="departments-served">0</div>
-                <div class="kpi-label">Departments Served</div>
-            </div>
-        </div>
+        <h1>Interactive Dashboard</h1>
+
         <div class="filters">
-            <div class="time-filters">
-                <button class="time-filter-btn" data-range="week">Week</button>
-                <button class="time-filter-btn" data-range="month">Month</button>
-                <button class="time-filter-btn" data-range="3month">3 Months</button>
-                <button class="time-filter-btn" data-range="6month">6 Months</button>
-                <button class="time-filter-btn" data-range="year">Year</button>
-                <button class="time-filter-btn" data-range="all">All Time</button>
+            <div class="form-group">
+                <label>Date Range</label>
+                <input type="date" id="start-date">
+                <input type="date" id="end-date">
+            </div>
+            <div class="form-group">
+                <label>Department</label>
+                <select id="department-filter">
+                    <option value="">All Departments</option>
+                    <!-- Options will be populated by JS -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label>PPE Item</label>
+                <select id="ppe-item-filter">
+                    <option value="">All Items</option>
+                    <!-- Options will be populated by JS -->
+                </select>
+            </div>
+            <button id="filter-btn">Apply Filters</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+
+        <div class="kpi-container">
+            <div class="kpi-box">
+                <span class="kpi-value" id="total-units">0</span>
+                <span class="kpi-label">Total Units Issued</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-value" id="employees-served">0</span>
+                <span class="kpi-label">Employees Served</span>
+            </div>
+            <div class="kpi-box">
+                <span class="kpi-value" id="departments-served">0</span>
+                <span class="kpi-label">Departments Served</span>
             </div>
         </div>
-        <div class="charts">
-            <div class="main-chart">
-                <canvas id="mainChart"></canvas>
+
+        <div class="chart-grid">
+            <div class="chart-container">
+                <h3>Top 5 Most Issued Items</h3>
+                <canvas id="top-items-chart"></canvas>
             </div>
-            <div class="secondary-charts">
-                <div class="bar-chart">
-                    <canvas id="departmentBarChart"></canvas>
+            <div class="chart-container" id="secondary-chart-container">
+                <div class="chart-header">
+                    <h3 id="secondary-chart-title">Usage by Department</h3>
+                    <div class="chart-controls">
+                        <button class="chart-view-btn active" data-view="department">By Department</button>
+                        <button class="chart-view-btn" data-view="ppe" disabled>By PPE Type</button>
+                        <button class="chart-view-btn" data-view="employee" disabled>By Employee</button>
+                    </div>
                 </div>
-                <div class="pie-chart">
-                    <canvas id="departmentPieChart"></canvas>
-                </div>
+                <canvas id="secondary-chart"></canvas>
             </div>
         </div>
-        <div class="data-table">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Department</th>
-                        <th>PPE Item</th>
-                        <th>Total Units</th>
-                    </tr>
-                </thead>
-                <tbody id="data-table-body">
-                    <!-- Data will be populated here -->
-                </tbody>
-            </table>
-        </div>
+
     </div>
-    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='reporting.js') }}"></script>
 </body>
 </html>

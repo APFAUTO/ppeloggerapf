@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/data-entry">Data Entry</a>
+        <a href="/employee-report">Employee Report</a>
+        <a href="/management">Management</a>
+    </nav>
+    <div class="container">
+        <h1>User and Department Management</h1>
+        <div class="management-container">
+            <!-- Department Management -->
+            <div class="management-section">
+                <h2>Departments <span class="toggle-btn">[-]</span></h2>
+                <div class="collapsible-content">
+                    <div class="form-group">
+                        <input type="text" id="department-search" class="search-input" placeholder="Search departments...">
+                    </div>
+                    <div id="department-list" class="item-list">
+                        {% for department in departments %}
+                            <div class="list-item" data-id="{{ department[0] }}">
+                                <span class="item-name">{{ department[1] }}</span>
+                                <div class="item-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group add-new-form">
+                    <input type="text" id="new-department-name" placeholder="Add new department">
+                    <button id="add-department-btn" class="add-btn">Add</button>
+                </div>
+            </div>
+
+            <!-- Employee Management -->
+            <div class="management-section">
+                <h2>Employees <span class="toggle-btn">[-]</span></h2>
+                <div class="collapsible-content">
+                    <div class="form-group">
+                        <input type="text" id="employee-search" class="search-input" placeholder="Search employees...">
+                    </div>
+                    <div id="employee-list" class="item-list">
+                        {% for emp in employees %}
+                            <div class="list-item" data-id="{{ emp[0] }}" data-department-id="{{ emp[5] }}">
+                                <span class="item-name">{{ emp[1] }} {{ emp[2] }} ({{ emp[4] }})</span>
+                                <span class="item-detail">{{ emp[3] }}</span>
+                                <div class="item-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div id="add-employee-form" class="add-new-form">
+                    <h3>Add New Employee</h3>
+                    <div class="form-group">
+                        <input type="text" id="new-employee-id" placeholder="Employee ID">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="new-employee-first-name" placeholder="First Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="new-employee-last-name" placeholder="Last Name">
+                    </div>
+                    <div class="form-group">
+                        <select id="new-employee-department">
+                            <option value="">Select Department</option>
+                            {% for department in departments %}
+                                <option value="{{ department[0] }}">{{ department[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button id="add-employee-btn" class="add-btn">Add Employee</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing -->
+    <div id="edit-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title">Edit Item</h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='management.js') }}"></script>
+</body>
+</html>
