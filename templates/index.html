@@ -66,12 +66,31 @@
                 <div class="chart-header">
                     <h3 id="secondary-chart-title">Usage by Department</h3>
                     <div class="chart-controls">
-                        <button class="chart-view-btn active" data-view="department">By Department</button>
-                        <button class="chart-view-btn" data-view="ppe" disabled>By PPE Type</button>
-                        <button class="chart-view-btn" data-view="employee" disabled>By Employee</button>
+                        <div class="view-controls">
+                            <button class="chart-view-btn active" data-view="department">By Department</button>
+                            <button class="chart-view-btn" data-view="ppe">By PPE Type</button>
+                            <button class="chart-view-btn" data-view="employee">By Employee</button>
+                        </div>
+                        <div class="chart-type-controls">
+                            <button class="chart-type-btn active" data-type="bar">
+                                <i class="fas fa-chart-bar"></i>
+                            </button>
+                            <button class="chart-type-btn" data-type="pie">
+                                <i class="fas fa-chart-pie"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <canvas id="secondary-chart"></canvas>
+                <div class="secondary-charts">
+                    <div class="chart-subcontainer">
+                        <h4 class="small-chart-title">Bar — Usage</h4>
+                        <canvas id="secondary-chart-bar"></canvas>
+                    </div>
+                    <div class="chart-subcontainer">
+                        <h4 class="small-chart-title">Pie — Distribution</h4>
+                        <canvas id="secondary-chart-pie"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
 

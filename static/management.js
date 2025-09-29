@@ -33,15 +33,25 @@ document.addEventListener('DOMContentLoaded', function() {
         modalTitle.textContent = title;
         modalBody.innerHTML = '';
         modalBody.appendChild(content);
-        modal.style.display = 'block';
+        modal.style.display = 'flex';
     }
 
     // --- Toggle/Collapse Logic ---
     document.querySelectorAll('.toggle-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const content = btn.closest('.management-section').querySelector('.collapsible-content');
-            content.classList.toggle('collapsed');
-            btn.textContent = content.classList.contains('collapsed') ? '[+]' : '[-]';
+            const targetId = btn.dataset.target;
+            const content = document.getElementById(targetId);
+            const icon = btn.querySelector('i');
+
+            if (content.style.display === 'none') {
+                content.style.display = '';
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.style.display = 'none';
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
         });
     });
 
@@ -53,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const searchTerm = departmentSearchInput.value.toLowerCase();
         document.querySelectorAll('#department-list .list-item').forEach(item => {
             const name = item.querySelector('.item-name').textContent.toLowerCase();
-            item.style.display = name.includes(searchTerm) ? '' : 'none';
+            item.style.display = name.includes(searchTerm) ? 'flex' : 'none';
         });
     });
 
@@ -61,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const searchTerm = employeeSearchInput.value.toLowerCase();
         document.querySelectorAll('#employee-list .list-item').forEach(item => {
             const name = item.querySelector('.item-name').textContent.toLowerCase();
-            item.style.display = name.includes(searchTerm) ? '' : 'none';
+            item.style.display = name.includes(searchTerm) ? 'flex' : 'none';
         });
     });
 
@@ -119,13 +129,13 @@ document.addEventListener('DOMContentLoaded', function() {
         form.innerHTML = `
             <div class="form-group">
                 <label>Department Name</label>
-                <input type="text" class="edit-input" value="${name}">
+                <input type="text" class="form-control" value="${name}">
             </div>
-            <button class="save-btn">Save</button>
+            <button class="btn" style="width: 100%;">Save</button>
         `;
 
-        form.querySelector('.save-btn').addEventListener('click', async () => {
-            const newName = form.querySelector('.edit-input').value.trim();
+        form.querySelector('.btn').addEventListener('click', async () => {
+            const newName = form.querySelector('.form-control').value.trim();
             if (!newName) {
                 alert('Department name cannot be empty.');
                 return;
@@ -158,7 +168,8 @@ document.addEventListener('DOMContentLoaded', function() {
         div.innerHTML = `
             <span class="item-name">${name}</span>
             <div class="item-actions">
-                <button class="edit-btn">Edit</button>
+                <button class="btn btn-warning btn-sm edit-btn">Edit</button>
+                <button class="btn btn-danger btn-sm delete-btn">Delete</button>
             </div>
         `;
         return div;
@@ -186,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (response.ok) {
             const newEmp = await response.json();
-            const newItem = createEmployeeElement(newEmp.id, newEmp.first_name, newEmp.last_name, newEmp.employee_id, newEmp.department_name);
+            const newItem = createEmployeeElement(newEmp.id, newEmp.first_name, newEmp.last_name, newEmp.employee_id, newEmp.department_name, newEmp.department_id);
             employeeList.appendChild(newItem);
             // Clear form
             newEmployeeIdInput.value = '';
@@ -207,14 +218,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (event.target.classList.contains('edit-btn')) {
             const departmentId = listItem.dataset.departmentId;
-            const fullName = listItem.querySelector('.item-name').textContent;
-            const nameParts = fullName.match(/(.+?)\s(.+?)\s\((.+?)\)/);
-            if (nameParts) {
-                const firstName = nameParts[1];
-                const lastName = nameParts[2];
-                const employeeIdStr = nameParts[3];
-                showEmployeeEditModal(employeeId, firstName, lastName, employeeIdStr, departmentId);
-            }
+            const nameDiv = listItem.querySelector('.item-name');
+            const detailDiv = listItem.querySelector('.item-detail');
+            
+            const fullName = nameDiv.textContent;
+            const detailText = detailDiv.textContent;
+
+            const nameParts = fullName.split(' ');
+            const firstName = nameParts[0];
+            const lastName = nameParts.slice(1).join(' ');
+            
+            const employeeIdMatch = detailText.match(/\(([^)]+)\)/);
+            const employeeIdStr = employeeIdMatch ? employeeIdMatch[1] : '';
+
+            showEmployeeEditModal(employeeId, firstName, lastName, employeeIdStr, departmentId);
         }
 
         if (event.target.classList.contains('delete-btn')) {
@@ -242,24 +259,24 @@ document.addEventListener('DOMContentLoaded', function() {
         form.innerHTML = `
             <div class="form-group">
                 <label>First Name</label>
-                <input type="text" id="edit-first-name" class="edit-input" value="${firstName}">
+                <input type="text" id="edit-first-name" class="form-control" value="${firstName}">
             </div>
             <div class="form-group">
                 <label>Last Name</label>
-                <input type="text" id="edit-last-name" class="edit-input" value="${lastName}">
+                <input type="text" id="edit-last-name" class="form-control" value="${lastName}">
             </div>
             <div class="form-group">
                 <label>Employee ID</label>
-                <input type="text" id="edit-employee-id" class="edit-input" value="${employeeIdStr}">
+                <input type="text" id="edit-employee-id" class="form-control" value="${employeeIdStr}">
             </div>
             <div class="form-group">
                 <label>Department</label>
-                <select id="edit-department-id" class="edit-input">${departmentOptions}</select>
+                <select id="edit-department-id" class="form-control">${departmentOptions}</select>
             </div>
-            <button class="save-btn">Save</button>
+            <button class="btn" style="width: 100%;">Save</button>
         `;
 
-        form.querySelector('.save-btn').addEventListener('click', async () => {
+        form.querySelector('.btn').addEventListener('click', async () => {
             const updatedEmployee = {
                 first_name: form.querySelector('#edit-first-name').value.trim(),
                 last_name: form.querySelector('#edit-last-name').value.trim(),
@@ -281,8 +298,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (putResponse.ok) {
                 const savedEmp = await putResponse.json();
                 const listItem = employeeList.querySelector(`[data-id='${id}']`);
-                listItem.querySelector('.item-name').textContent = `${savedEmp.first_name} ${savedEmp.last_name} (${savedEmp.employee_id})`;
-                listItem.querySelector('.item-detail').textContent = savedEmp.department_name;
+                listItem.querySelector('.item-name').textContent = `${savedEmp.first_name} ${savedEmp.last_name}`;
+                listItem.querySelector('.item-detail').textContent = `${savedEmp.department_name} (${savedEmp.employee_id})`;
                 listItem.dataset.departmentId = updatedEmployee.department_id;
                 modal.style.display = 'none';
             } else {
@@ -294,18 +311,21 @@ document.addEventListener('DOMContentLoaded', function() {
         showModal('Edit Employee', form);
     }
 
-    function createEmployeeElement(id, firstName, lastName, employeeId, departmentName) {
+    function createEmployeeElement(id, firstName, lastName, employeeId, departmentName, departmentId) {
         const div = document.createElement('div');
         div.classList.add('list-item');
         div.dataset.id = id;
+        div.dataset.departmentId = departmentId;
         div.innerHTML = `
-            <span class="item-name">${firstName} ${lastName} (${employeeId})</span>
-            <span class="item-detail">${departmentName}</span>
+            <div>
+                <div class="item-name">${firstName} ${lastName}</div>
+                <div class="item-detail">${departmentName} (${employeeId})</div>
+            </div>
             <div class="item-actions">
-                <button class="edit-btn">Edit</button>
+                <button class="btn btn-warning btn-sm edit-btn">Edit</button>
+                <button class="btn btn-danger btn-sm delete-btn">Delete</button>
             </div>
         `;
         return div;
     }
-
 });

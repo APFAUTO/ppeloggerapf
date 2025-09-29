@@ -4,93 +4,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <nav>
-        <a href="/">Dashboard</a>
-        <a href="/data-entry">Data Entry</a>
-        <a href="/employee-report">Employee Report</a>
-        <a href="/management">Management</a>
+        <a href="/" class="logo">PPELogger</a>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/data-entry">Data Entry</a>
+            <a href="/employee-report">Employee Report</a>
+            <a href="/management" class="active">Management</a>
+        </div>
     </nav>
     <div class="container">
         <h1>User and Department Management</h1>
-        <div class="management-container">
+        <div class="grid grid-cols-2">
             <!-- Department Management -->
-            <div class="management-section">
-                <h2>Departments <span class="toggle-btn">[-]</span></h2>
-                <div class="collapsible-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Departments</h2>
+                    <button class="btn btn-sm toggle-btn" data-target="department-list-container">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div id="department-list-container" class="collapsible-content">
                     <div class="form-group">
-                        <input type="text" id="department-search" class="search-input" placeholder="Search departments...">
+                        <input type="text" id="department-search" class="form-control" placeholder="Search departments...">
                     </div>
-                    <div id="department-list" class="item-list">
+                    <div id="department-list">
                         {% for department in departments %}
                             <div class="list-item" data-id="{{ department[0] }}">
                                 <span class="item-name">{{ department[1] }}</span>
                                 <div class="item-actions">
-                                    <button class="edit-btn">Edit</button>
-                                    <button class="delete-btn">Delete</button>
+                                    <button class="btn btn-warning btn-sm edit-btn">Edit</button>
+                                    <button class="btn btn-danger btn-sm delete-btn">Delete</button>
                                 </div>
                             </div>
                         {% endfor %}
                     </div>
                 </div>
-                <div class="form-group add-new-form">
-                    <input type="text" id="new-department-name" placeholder="Add new department">
-                    <button id="add-department-btn" class="add-btn">Add</button>
+                <div class="card-header" style="margin-top: 1rem;">
+                    <h3>Add New Department</h3>
+                    <button class="btn btn-sm toggle-btn" data-target="add-department-container" >
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div id="add-department-container" class="collapsible-content" style="display: none;">
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <input type="text" id="new-department-name" class="form-control" placeholder="Department Name">
+                        <button id="add-department-btn" class="btn">Add</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Employee Management -->
-            <div class="management-section">
-                <h2>Employees <span class="toggle-btn">[-]</span></h2>
-                <div class="collapsible-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Employees</h2>
+                    <button class="btn btn-sm toggle-btn" data-target="employee-list-container">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div id="employee-list-container" class="collapsible-content">
                     <div class="form-group">
-                        <input type="text" id="employee-search" class="search-input" placeholder="Search employees...">
+                        <input type="text" id="employee-search" class="form-control" placeholder="Search employees...">
                     </div>
-                    <div id="employee-list" class="item-list">
+                    <div id="employee-list">
                         {% for emp in employees %}
                             <div class="list-item" data-id="{{ emp[0] }}" data-department-id="{{ emp[5] }}">
-                                <span class="item-name">{{ emp[1] }} {{ emp[2] }} ({{ emp[4] }})</span>
-                                <span class="item-detail">{{ emp[3] }}</span>
+                                <div>
+                                    <div class="item-name">{{ emp[1] }} {{ emp[2] }}</div>
+                                    <div class="item-detail">{{ emp[3] }} ({{ emp[4] }})</div>
+                                </div>
                                 <div class="item-actions">
-                                    <button class="edit-btn">Edit</button>
-                                    <button class="delete-btn">Delete</button>
+                                    <button class="btn btn-warning btn-sm edit-btn">Edit</button>
+                                    <button class="btn btn-danger btn-sm delete-btn">Delete</button>
                                 </div>
                             </div>
                         {% endfor %}
                     </div>
                 </div>
-                <div id="add-employee-form" class="add-new-form">
+                <div class="card-header" style="margin-top: 1rem;">
                     <h3>Add New Employee</h3>
-                    <div class="form-group">
-                        <input type="text" id="new-employee-id" placeholder="Employee ID">
+                    <button class="btn btn-sm toggle-btn" data-target="add-employee-container">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div id="add-employee-container" class="collapsible-content" style="display: none;">
+                    <div class="grid grid-cols-2" style="gap: 1rem; margin-top: 1rem;">
+                        <div class="form-group">
+                            <input type="text" id="new-employee-id" class="form-control" placeholder="Employee ID">
+                        </div>
+                        <div class="form-group">
+                            <select id="new-employee-department" class="form-control">
+                                <option value="">Select Department</option>
+                                {% for department in departments %}
+                                    <option value="{{ department[0] }}">{{ department[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <input type="text" id="new-employee-first-name" placeholder="First Name">
+                    <div class="grid grid-cols-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <input type="text" id="new-employee-first-name" class="form-control" placeholder="First Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="new-employee-last-name" class="form-control" placeholder="Last Name">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <input type="text" id="new-employee-last-name" placeholder="Last Name">
-                    </div>
-                    <div class="form-group">
-                        <select id="new-employee-department">
-                            <option value="">Select Department</option>
-                            {% for department in departments %}
-                                <option value="{{ department[0] }}">{{ department[1] }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <button id="add-employee-btn" class="add-btn">Add Employee</button>
+                    <button id="add-employee-btn" class="btn" style="width: 100%;">Add Employee</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Modal for editing -->
-    <div id="edit-modal" class="modal" style="display:none;">
+    <div id="edit-modal" class="modal">
         <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3 id="modal-title">Edit Item</h3>
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">Edit Item</h3>
+                <button class="close-btn">&times;</button>
+            </div>
             <div id="modal-body"></div>
         </div>
     </div>
